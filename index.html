@@ -8,7 +8,7 @@
 <title>MediaRadar — енергетика, паливо, логістика</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" id="favicon" type="image/svg+xml" href="favicon.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -35,7 +35,7 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--steel);color:var(--ink);font:16px/1.45 "Golos Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--steel);color:var(--ink);font:16px/1.45 "Onest",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--cable);outline-offset:2px;border-radius:4px}
@@ -87,7 +87,7 @@ button{font:inherit;color:inherit}
 .chip:hover{border-color:var(--rule)}
 .chip.on{background:var(--ink);color:var(--steel)}
 .tools{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
-.search{font:15px "Golos Text",sans-serif;background:var(--plate);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:7px 11px;width:200px}
+.search{font:15px "Onest",sans-serif;background:var(--plate);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:7px 11px;width:200px}
 .tg{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--slate);cursor:pointer;user-select:none;white-space:nowrap}
 .tg input{accent-color:var(--cable)}
 .link{appearance:none;border:0;background:none;color:var(--cable);cursor:pointer;font-size:14px;padding:0;white-space:nowrap}
@@ -476,7 +476,7 @@ details summary{cursor:pointer;color:var(--ink)}
     function draw(alpha){
       ctx.clearRect(0, 0, S, S);
       ctx.fillStyle = dark.matches ? "#e9e7e2" : "#1b1d1f";
-      ctx.font = '800 41px "Golos Text", Arial, sans-serif';
+      ctx.font = '800 41px "Onest", Arial, sans-serif';
       ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
       if ("letterSpacing" in ctx) ctx.letterSpacing = "-2.5px";
       ctx.fillText("MR", 32, 61);
@@ -488,7 +488,7 @@ details summary{cursor:pointer;color:var(--ink)}
     }
     const build = () => { frames.length = 0; frames.push(draw(1), draw(0.15)); };
     let k = 0;
-    (document.fonts ? document.fonts.load('800 41px "Golos Text"') : Promise.resolve()).catch(() => {}).then(() => {
+    (document.fonts ? document.fonts.load('800 41px "Onest"') : Promise.resolve()).catch(() => {}).then(() => {
       build(); link.type = "image/png"; link.href = frames[0];
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { k ^= 1; link.href = frames[k]; }, 900);
     });

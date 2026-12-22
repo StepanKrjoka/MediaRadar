@@ -1,0 +1,49 @@
+{
+  "name": "mediaradar-desktop",
+  "productName": "MediaRadar",
+  "version": "1.0.0",
+  "description": "Віджети MediaRadar для робочого столу: стрічка новин, нафта, газ, пальне, курс НБУ",
+  "main": "main.js",
+  "author": "MediaRadar",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "ua.mediaradar.widgets",
+    "productName": "MediaRadar",
+    "files": [
+      "main.js",
+      "preload.js",
+      "widget.html",
+      "widget.css",
+      "widget.js",
+      "settings.html",
+      "settings.js",
+      "fonts/**",
+      "build/tray.png",
+      "build/tray@2x.png",
+      "config.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "MediaRadar",
+      "artifactName": "MediaRadar-Setup-${version}.${ext}"
+    }
+  }
+}

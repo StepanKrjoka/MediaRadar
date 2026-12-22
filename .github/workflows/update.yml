@@ -35,6 +35,10 @@ jobs:
           DEEPL_KEY: ${{ secrets.DEEPL_KEY }}   # необов'язково: ключ DeepL API Free
         run: python scripts/fetch.py
 
+      - name: Зібрати ринкові дані
+        continue-on-error: true   # якщо котирування не зібрались, новини все одно зберігаються
+        run: python scripts/markets.py
+
       - name: Зберегти дані
         run: |
           git config user.name  "radar-bot"

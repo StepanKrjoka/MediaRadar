@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'">
+<title>MediaRadar — налаштування</title>
+<style>
+@font-face{font-family:Onest;src:url(fonts/onest-cyrillic-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url(fonts/onest-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Onest;src:url(fonts/onest-cyrillic-600-normal.woff2) format("woff2");font-weight:600;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url(fonts/onest-latin-600-normal.woff2) format("woff2");font-weight:600}
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1b1d1f;--muted:#6b6f75;--line:#e4e0d6;--accent:#1f5f99;--ok:#1d7f46;--bad:#c62a1f}
+@media (prefers-color-scheme:dark){:root{--bg:#18191b;--card:#222427;--ink:#ecebe8;--muted:#9c9ea3;--line:#33363a;--accent:#6fb0ee;--ok:#4cc274;--bad:#ef6a5f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Onest,"Segoe UI",system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:22px 20px 40px}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:-.02em}
+.ver{color:var(--muted);font-size:13px;margin:0 0 18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+section:target{outline:2px solid var(--accent)}
+h2{font-size:16px;margin:0 0 10px}
+p.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+label{display:flex;align-items:center;gap:9px;padding:4px 0;cursor:pointer}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:16px;height:16px}
+input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input[type=text]{width:100%}
+input[type=number]{width:72px}
+input[type=range]{width:220px;accent-color:var(--accent)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr auto auto;gap:2px 18px;align-items:center}
+.grid .h{font-size:12.5px;color:var(--muted)}
+.res{font-size:13.5px;margin-top:6px}.res.ok{color:var(--ok)}.res.bad{color:var(--bad)}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Налаштування</h1>
+  <p class="ver" id="ver"></p>
+
+  <section id="site">
+    <h2>Адреса сайту MediaRadar</h2>
+    <div class="row"><input type="text" id="baseUrl" placeholder="https://ваш-логін.github.io/MediaRadar/" spellcheck="false"></div>
+    <div class="row" style="margin-top:8px"><button id="test">Перевірити й зберегти</button></div>
+    <div class="res" id="testRes"></div>
+    <p class="hint">Звідси програма бере новини й котирування. Зазвичай адресу вже вписано під час збирання програми.</p>
+  </section>
+
+  <section id="look">
+    <h2>Вигляд</h2>
+    <label><input type="radio" name="theme" value="dark"> Темний напівпрозорий</label>
+    <label><input type="radio" name="theme" value="beige"> Бежевий</label>
+    <label><input type="radio" name="theme" value="system"> Як у Windows</label>
+    <div class="row" style="margin-top:8px">Непрозорість фону <input type="range" id="opacity" min="0.5" max="1" step="0.02"> <span id="opv"></span></div>
+  </section>
+
+  <section id="widgets">
+    <h2>Віджети</h2>
+    <div class="grid" id="wgrid"><span class="h">Віджет</span><span class="h">Показувати</span><span class="h">Поверх вікон</span></div>
+    <div class="row" style="margin-top:10px"><button id="reset">Розставити віджети заново</button></div>
+    <p class="hint">Віджет можна перетягнути за заголовок. Програма запам'ятає, де він стоїть.</p>
+  </section>
+
+  <section id="feed">
+    <h2>Стрічка</h2>
+    <div class="row">Висота
+      <label><input type="radio" name="feedSize" value="s"> мала</label>
+      <label><input type="radio" name="feedSize" value="m"> середня</label>
+      <label><input type="radio" name="feedSize" value="l"> велика</label>
+    </div>
+    <p class="hint" style="margin-bottom:6px">Показувати лише теми (нічого не вибрано — усі):</p>
+    <div class="topics" id="feedTopics"></div>
+  </section>
+
+  <section id="notify">
+    <h2>Сповіщення Windows про новини</h2>
+    <label><input type="radio" name="notify" value="important"> Лише важливе</label>
+    <label><input type="radio" name="notify" value="all"> Усі нові новини</label>
+    <label><input type="radio" name="notify" value="none"> Вимкнено</label>
+    <p class="hint" style="margin-bottom:6px">Лише за темами (нічого не вибрано — усі):</p>
+    <div class="topics" id="notifyTopics"></div>
+  </section>
+
+  <section id="oil">
+    <h2>Сповіщення про різкий рух цін</h2>
+    <label><input type="checkbox" id="paOn"> Сповіщати, коли Brent, WTI, Urals чи TTF змінюються за добу більше ніж на</label>
+    <div class="row" style="padding-left:25px"><input type="number" id="paPct" min="0.5" max="20" step="0.5"> %</div>
+  </section>
+
+  <section id="system">
+    <h2>Система</h2>
+    <label><input type="checkbox" id="autostart"> Запускати разом із Windows</label>
+  </section>
+</main>
+<script src="settings.js"></script>
+</body>
+</html>

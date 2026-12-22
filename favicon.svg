@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>text{fill:#1b1d1f}@media (prefers-color-scheme:dark){text{fill:#e9e7e2}}</style>
+  <text x="32" y="61" text-anchor="middle" font-family="'Onest',Arial,Helvetica,sans-serif" font-weight="800" font-size="41" letter-spacing="-2">MR</text>
+  <circle cx="53" cy="12" r="10" fill="#c62a1f"/>
+</svg>

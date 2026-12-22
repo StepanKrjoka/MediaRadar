@@ -1,0 +1,71 @@
+name: Програма для Windows
+
+# Збирає інсталятор віджетів MediaRadar і викладає його в розділ Releases.
+# Запускається сам, коли змінюються файли в папці desktop, або кнопкою «Run workflow».
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "desktop/**"
+      - ".github/workflows/desktop.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar-desktop
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "20"
+
+      - name: Вписати адресу сайту і номер версії
+        shell: pwsh
+        run: |
+          $owner = "${{ github.repository_owner }}".ToLower()
+          $repo  = "${{ github.event.repository.name }}"
+          if ($repo.ToLower() -eq "$owner.github.io") { $base = "https://$owner.github.io/" }
+          else { $base = "https://$owner.github.io/$repo/" }
+          '{ "baseUrl": "' + $base + '" }' | Out-File -Encoding utf8NoBOM config.json
+          npm version "1.0.${{ github.run_number }}" --no-git-tag-version --allow-same-version
+          Write-Host "Адреса сайту: $base"
+
+      - name: Встановити залежності
+        run: npm install --no-audit --no-fund
+
+      - name: Зібрати інсталятор
+        run: npx electron-builder --win nsis --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+      - name: Прибрати попередню версію
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete desktop-latest --cleanup-tag --yes --repo "${{ github.repository }}" 2>$null
+          exit 0
+
+      - name: Викласти в Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: desktop-latest
+          name: MediaRadar для Windows
+          make_latest: true
+          body: |
+            Інсталятор віджетів MediaRadar для Windows, версія 1.0.${{ github.run_number }}.
+            Завантажте файл MediaRadar-Setup-….exe нижче і запустіть його.
+            Windows може попередити «Невідомий видавець»: натисніть «Докладніше» → «Усе одно запустити».
+          files: desktop/dist/MediaRadar-Setup-*.exe
